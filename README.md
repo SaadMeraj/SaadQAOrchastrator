@@ -4,6 +4,8 @@
 
 The agent reads an epic's requirements, plans the tests, automates them with Playwright, runs them, sorts the failures and drafts the bugs and reports. Everything project-specific lives in one file, `qa-project.yml`, so the same plugin works for any project or epic.
 
+**Full guide:** [docs/user-guide.md](docs/user-guide.md), with a flow diagram, daily use and troubleshooting.
+
 It runs in **Claude Code** (VS Code extension or terminal) and its agents and skills can be used from **Cowork** too.
 
 ```
