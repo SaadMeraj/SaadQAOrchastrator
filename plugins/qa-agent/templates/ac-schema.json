@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saad QA Plugin: AC file",
+  "type": "object",
+  "required": [
+    "epic",
+    "sources",
+    "acs"
+  ],
+  "properties": {
+    "epic": {
+      "type": "string",
+      "description": "Epic ID, e.g. EPIC-1"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "read_on": {
+            "type": "string"
+          },
+          "last_modified": {
+            "type": "string",
+            "description": "Last-modified date of the source"
+          }
+        }
+      }
+    },
+    "acs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "story",
+          "ac_id",
+          "text",
+          "testable"
+        ],
+        "properties": {
+          "story": {
+            "type": "string",
+            "description": "Story ID, e.g. S02"
+          },
+          "story_title": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string",
+            "description": "Tracker issue for the story, if any"
+          },
+          "ac_id": {
+            "type": "string",
+            "description": "Unique within its story, e.g. AC-07 or AC-01.4"
+          },
+          "parent_ac": {
+            "type": "string",
+            "description": "Set when the client split an AC"
+          },
+          "text": {
+            "type": "string",
+            "description": "Exact AC text, unedited"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Global rule IDs, e.g. RULE-001"
+          },
+          "client_status": {
+            "type": "string",
+            "description": "Copied exactly from the client sheet"
+          },
+          "testable": {
+            "enum": [
+              "yes",
+              "partly",
+              "blocked",
+              "manual-only"
+            ]
+          },
+          "blocked_reason": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "testable": {
+                  "enum": [
+                    "partly",
+                    "blocked"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "blocked_reason"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# qa-project.yml — the only project-specific file for the Saad QA Plugin.
+project: <Project name>
+
+environments:
+  qa:
+    url: https://<qa-host>
+    read_only: false
+  uat:
+    url: https://<uat-host>
+    read_only: true          # the config refuses to run here without approval, and then blocks writes
+    read_only_allow: []      # URL patterns of POST requests that only read data, e.g. ["/api/search"]
+
+login:
+  method: saved-session      # QA owner signs in once; session saved to auth/
+  session_dir: auth          # one file per environment and role, e.g. auth/qa-admin.json
+  signed_in_text: <text that shows only after sign-in, e.g. a menu name>   # required
+  # never put passwords here
+
+contexts:                    # where the same feature behaves differently
+  - name: global             # e.g. admin view across all tenants
+  - name: tenant             # e.g. one customer account
+    example: <tenant name>
+
+roles:                       # test users per role (emails only, no passwords). The first role is the default.
+  - name: admin
+    user: <email>
+  - name: viewer             # letters, digits, - and _ only. May have its own signed_in_text
+    user: <email>
+
+requirements:
+  epics:                     # each epic has its own sheet and source of truth
+    <EPIC-ID>:
+      doc: <link or path to the epic document>
+      client_sheet:          # link or path to the client's results sheet, or blank
+      source_of_truth: doc   # doc | client_sheet
+  global_rules:
+    - <link or path to shared rule docs, e.g. a BRD of global behaviours>
+
+tracker:
+  type: github               # github | jira | azure-devops | none
+  repo: <org/repo>
+  labels: [bug, qa]
+
+test_data:
+  prefix: QA_Auto_
+  cleanup: true              # inactivate/delete what the run created
+
+rules:
+  strict_pass: true          # always applied by scripts/qa-results.mjs
+  quote_requirements_exactly: true
+  approval_needed:
+    - log_bug
+    - comment_on_issue
+    - edit_shared_sheet
+    - send_email
+    - touch_read_only_env
+    - change_roles_or_permissions
+
+outputs:
+  client_facing:             # no internal notes in these
+    - reports/*-results.xlsx
+  status_values: [Pass, Fail, "Can't test yet", "Not run"]
+  date_format: MM/DD/YYYY
+  tested_by: <QA owner name> # shown as the tester in reports and client files

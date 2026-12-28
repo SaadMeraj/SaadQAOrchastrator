@@ -1,0 +1,15 @@
+{
+  "name": "saad-qa-plugin",
+  "displayName": "Saad QA Plugin",
+  "version": "0.3.0",
+  "description": "Saad QA Plugin: requirements -> test cases -> Playwright tests -> run -> failure analysis -> bug drafts and reports. Configure per project with qa-project.yml.",
+  "author": {
+    "name": "Saad QA"
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "playwright",
+    "acceptance-criteria"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "saad-qa",
+  "owner": { "name": "Saad QA" },
+  "metadata": { "description": "QA plugins for Claude Code and Cowork" },
+  "plugins": [
+    {
+      "name": "saad-qa-plugin",
+      "source": "./plugins/qa-agent",
+      "description": "Saad QA Plugin: reads epics/BRDs, plans and automates tests with Playwright, analyses failures and drafts bugs and reports. Project settings live in qa-project.yml.",
+      "version": "0.3.0"
+    }
+  ]
+}

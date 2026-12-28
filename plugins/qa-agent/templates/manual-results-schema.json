@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saad QA Plugin: manual results file (manual-results/<epic>.json)",
+  "type": "object",
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tc_id",
+          "env",
+          "status",
+          "tester",
+          "date"
+        ],
+        "properties": {
+          "tc_id": {
+            "type": "string"
+          },
+          "env": {
+            "type": "string",
+            "description": "Environment name from qa-project.yml"
+          },
+          "status": {
+            "enum": [
+              "Pass",
+              "Fail",
+              "Can't test yet",
+              "Not run"
+            ]
+          },
+          "tester": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, or with a time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "bug": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "override_reason": {
+            "type": "string",
+            "description": "Written by the QA owner only. Needed for a manual result to replace a different automated one, e.g. the automated check was wrong"
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "Fail",
+                "Can't test yet"
+              ]
+            }
+          }
+        },
+        "then": {
+          "anyOf": [
+            {
+              "required": [
+                "note"
+              ]
+            },
+            {
+              "required": [
+                "bug"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

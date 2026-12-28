@@ -1,0 +1,67 @@
+# Example with made-up values: Demo App. Copy the structure, not the values.
+project: Demo App
+
+environments:
+  qa:
+    url: https://qa.example.com
+    read_only: false
+  uat:
+    url: https://uat.example.com
+    read_only: true
+    read_only_allow: ["/api/search"]
+
+login:
+  method: saved-session      # QA owner signs in once with --headed
+  session_dir: auth
+  signed_in_text: Dashboard  # text that shows only after sign-in
+
+contexts:
+  - name: global
+  - name: tenant
+    example: Demo Tenant
+
+roles:
+  - name: admin
+    user: admin@example.com
+  - name: viewer
+    user: viewer@example.com
+
+requirements:
+  epics:
+    EPIC-1:
+      doc: docs/EPIC-1.docx
+      client_sheet: docs/EPIC-1-results.xlsx
+      source_of_truth: client_sheet
+    EPIC-2:
+      doc: docs/EPIC-2.docx
+      client_sheet:
+      source_of_truth: doc
+  global_rules:
+    - docs/global-rules.docx
+
+tracker:
+  type: github
+  repo: example-org/demo-app
+  labels: [bug]
+
+test_data:
+  prefix: QA_Auto_
+  cleanup: true
+
+rules:
+  strict_pass: true
+  quote_requirements_exactly: true
+  approval_needed:
+    - log_bug
+    - comment_on_issue
+    - edit_shared_sheet
+    - send_email
+    - touch_read_only_env
+    - change_roles_or_permissions
+
+outputs:
+  client_facing:
+    - reports/*-Test_Results.xlsx
+  status_values: [Pass, Fail, "Can't test yet", "Not run"]
+  date_format: MM/DD/YYYY
+  tested_by: QA Owner
